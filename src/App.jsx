@@ -719,36 +719,40 @@ export default function App() {
 
   function Perfil() {
     return (
-      <div className="pantalla">
-        <div className="cabecera">
-          <h1>Perfil de usuario</h1>
-          <button className="btn-icono" onClick={() => setSettingsAbierto(true)} aria-label="Configuración">
-            <IconSettings className="w-5 h-5" />
-          </button>
+      <div className="pantalla flex-1 flex flex-col justify-between h-full">
+        <div className="flex flex-col gap-4">
+          <div className="cabecera">
+            <h1>Perfil de usuario</h1>
+            <button className="btn-icono" onClick={() => setSettingsAbierto(true)} aria-label="Configuración">
+              <IconSettings className="w-5 h-5" />
+            </button>
+          </div>
+
+          <div className="avatar-contenedor my-1">
+            <div className="avatar">
+              {avatarUrl ? <img src={avatarUrl} alt="Avatar" /> : <IconUser className="w-12 h-12" />}
+            </div>
+          </div>
+
+          <div className="tarjeta flex flex-col gap-4">
+            <div>
+              <p className="etiqueta">Alias de usuario</p>
+              <p className="font-bold text-lg">{alias}</p>
+            </div>
+            <div>
+              <p className="etiqueta">Idioma actual</p>
+              <p className="font-semibold">{idioma}</p>
+            </div>
+            <div>
+              <p className="etiqueta">Tema</p>
+              <p className="font-semibold">{darkMode ? "Oscuro" : "Claro"}</p>
+            </div>
+          </div>
         </div>
 
-        <div className="avatar-contenedor">
-          <div className="avatar">
-            {avatarUrl ? <img src={avatarUrl} alt="Avatar" /> : <IconUser className="w-12 h-12" />}
-          </div>
+        <div className="mt-auto pt-4 pb-2">
+          <button className="btn grande" onClick={() => setSettingsAbierto(true)}>Abrir configuración</button>
         </div>
-
-        <div className="tarjeta flex flex-col gap-3">
-          <div>
-            <p className="etiqueta">Alias de usuario</p>
-            <p className="font-bold text-lg">{alias}</p>
-          </div>
-          <div>
-            <p className="etiqueta">Idioma actual</p>
-            <p className="font-semibold">{idioma}</p>
-          </div>
-          <div>
-            <p className="etiqueta">Tema</p>
-            <p className="font-semibold">{darkMode ? "Oscuro" : "Claro"}</p>
-          </div>
-        </div>
-
-        <button className="btn grande" onClick={() => setSettingsAbierto(true)}>Abrir configuración</button>
       </div>
     );
   }
