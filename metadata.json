@@ -1,0 +1,7 @@
+{
+  "name": "TriviaWorld",
+  "description": "Interactive trivia game with points, prizes, and daily sweepstakes",
+  "capabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
