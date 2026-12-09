@@ -1003,6 +1003,9 @@ export default function App() {
                 <button className="btn" onClick={() => { setSettingsAbierto(false); mostrarToast("Cambios guardados correctamente"); }}>
                   Guardar cambios
                 </button>
+                <button className="btn btn-claro text-[var(--primario)] border-[var(--primario)]" onClick={() => { setSettingsAbierto(false); ir("login"); }}>
+                  Cerrar sesión
+                </button>
               </div>
             </div>
           </div>

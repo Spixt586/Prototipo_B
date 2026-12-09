@@ -1,4 +1,4 @@
-// Datos simulados (quemados): preguntas con imágenes reales generadas.
+// Datos simulados (quemados): preguntas con imágenes públicas para Vercel.
 
 export const CATEGORIAS = [
   { id: "general", nombre: "Cultura general", color: "#C0091E", descripcion: "Preguntas variadas sobre monumentos y geografía mundial." },
@@ -11,21 +11,21 @@ export const PREGUNTAS = {
     { 
       texto: "¿Qué monumento histórico aparece representado?", 
       alt: "Torre Eiffel en París", 
-      imagenUrl: "/src/assets/images/trivia_tour_eiffel_1796781687758.jpg", 
+      imagenUrl: "/assets/images/trivia_tour_eiffel_1796781687758.jpg", 
       opciones: ["Torre Eiffel", "Big Ben", "Torre de Pisa", "Space Needle"], 
       correcta: 0 
     },
     { 
       texto: "¿Cuál es el océano más grande del planeta Tierra?", 
       alt: "Océano Pacífico", 
-      imagenUrl: "/src/assets/images/trivia_pacific_ocean_1796781687698.jpg", 
+      imagenUrl: "/assets/images/trivia_pacific_ocean_1796781687698.jpg", 
       opciones: ["Atlántico", "Índico", "Pacífico", "Ártico"], 
       correcta: 2 
     },
     { 
       texto: "¿Cuál es la capital oficial de Ecuador?", 
       alt: "Ciudad de Quito", 
-      imagenUrl: "/src/assets/images/trivia_quito_ecuador_1796781687841.jpg", 
+      imagenUrl: "/assets/images/trivia_quito_ecuador_1796781687841.jpg", 
       opciones: ["Guayaquil", "Quito", "Cuenca", "Loja"], 
       correcta: 1 
     },
@@ -34,21 +34,21 @@ export const PREGUNTAS = {
     { 
       texto: "¿Cuántos jugadores tiene un equipo de fútbol en el terreno de juego?", 
       alt: "Cancha de Fútbol", 
-      imagenUrl: "/src/assets/images/trivia_soccer_stadium_1796781688200.jpg", 
+      imagenUrl: "/assets/images/trivia_soccer_stadium_1796781688200.jpg", 
       opciones: ["9", "10", "11", "12"], 
       correcta: 2 
     },
     { 
       texto: "¿En qué deporte se utiliza una raqueta y una red divisoria?", 
       alt: "Tenis profesional", 
-      imagenUrl: "/src/assets/images/trivia_tennis_court_1796781688107.jpg", 
+      imagenUrl: "/assets/images/trivia_tennis_court_1796781688107.jpg", 
       opciones: ["Tenis", "Básquet", "Béisbol", "Rugby"], 
       correcta: 0 
     },
     { 
       texto: "¿Cada cuántos años se celebran los Juegos Olímpicos de verano?", 
       alt: "Juegos Olímpicos", 
-      imagenUrl: "/src/assets/images/trivia_tennis_court_1796781688107.jpg", 
+      imagenUrl: "/assets/images/trivia_tennis_court_1796781688107.jpg", 
       opciones: ["2", "3", "4", "5"], 
       correcta: 2 
     },
@@ -57,21 +57,21 @@ export const PREGUNTAS = {
     { 
       texto: "¿Cuál es el río más caudaloso del mundo?", 
       alt: "Río Amazonas", 
-      imagenUrl: "/src/assets/images/trivia_pacific_ocean_1796781687698.jpg", 
+      imagenUrl: "/assets/images/trivia_pacific_ocean_1796781687698.jpg", 
       opciones: ["Nilo", "Amazonas", "Misisipi", "Yangtsé"], 
       correcta: 1 
     },
     { 
       texto: "¿En qué continente se encuentra ubicado Egipto?", 
       alt: "Egipto y Pirámides", 
-      imagenUrl: "/src/assets/images/trivia_tour_eiffel_1796781687758.jpg", 
+      imagenUrl: "/assets/images/trivia_tour_eiffel_1796781687758.jpg", 
       opciones: ["Asia", "Europa", "África", "Oceanía"], 
       correcta: 2 
     },
     { 
       texto: "¿Cuál es la montaña más alta del mundo?", 
       alt: "Monte Everest", 
-      imagenUrl: "/src/assets/images/trivia_mount_everest_1796781689098.jpg", 
+      imagenUrl: "/assets/images/trivia_mount_everest_1796781689098.jpg", 
       opciones: ["K2", "Everest", "Aconcagua", "Kilimanjaro"], 
       correcta: 1 
     },
@@ -105,6 +105,6 @@ export const GANADORES = [
 
 export const NOTIFICACIONES = [
   { texto: "¡Tus puntos de la partida ya fueron acreditados!", hora: "Hace 1 h" },
-  { texto: "El sorteo de entradas de cine empieza en 2 days.", hora: "Ayer" },
+  { texto: "El sorteo de entradas de cine empieza en 2 días.", hora: "Ayer" },
   { texto: "Ya están publicados los ganadores del sorteo del 1 de diciembre.", hora: "Hace 7 días" },
 ];
