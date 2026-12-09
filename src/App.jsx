@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import "./App.css";
-import { CATEGORIAS, PREGUNTAS, PREMIOS, SORTEOS, GANADORES, NOTIFICACIONES } from "./datos";
+import { CATEGORIAS, PREGUNTAS, PREMIOS, SORTEOS, GANADORES, NOTIFICACIONES, PAQUETES } from "./datos";
 
 const TIEMPO_PREGUNTA = 15;
 
@@ -153,15 +153,16 @@ function IconClose({ className }) {
   );
 }
 
-function IconLogout({ className }) {
+function IconArrowLeft({ className }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-      <polyline points="16 17 21 12 16 7"></polyline>
-      <line x1="21" y1="12" x2="9" y2="12"></line>
+      <line x1="19" y1="12" x2="5" y2="12"></line>
+      <polyline points="12 19 5 12 12 5"></polyline>
     </svg>
   );
 }
+
+
 
 function IconPalette({ className }) {
   return (
@@ -181,6 +182,68 @@ function IconVolume({ className }) {
       <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
       <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
     </svg>
+  );
+}
+
+/* Componente de ilustración para preguntas de trivia */
+function PreguntaImagen({ tipo }) {
+  return (
+    <div className="w-full h-full flex flex-col items-center justify-center text-white p-4 text-center">
+      {tipo === "monumento" && (
+        <div className="flex flex-col items-center gap-2">
+          <svg className="w-16 h-16 text-[#C0091E]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg>
+          <span className="text-sm font-extrabold tracking-wide uppercase">Monumento Histórico</span>
+        </div>
+      )}
+      {tipo === "oceano" && (
+        <div className="flex flex-col items-center gap-2">
+          <svg className="w-16 h-16 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M2 12c2.5 2 5 2 7.5 0s5-2 7.5 0 5 2 7.5 0M2 17c2.5 2 5 2 7.5 0s5-2 7.5 0 5 2 7.5 0M2 7c2.5 2 5 2 7.5 0s5-2 7.5 0 5 2 7.5 0"/></svg>
+          <span className="text-sm font-extrabold tracking-wide uppercase">Océano Global</span>
+        </div>
+      )}
+      {tipo === "capital" && (
+        <div className="flex flex-col items-center gap-2">
+          <svg className="w-16 h-16 text-yellow-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9v2M15 9v2M9 13v2M15 13v2"/></svg>
+          <span className="text-sm font-extrabold tracking-wide uppercase">Capital de País</span>
+        </div>
+      )}
+      {tipo === "futbol" && (
+        <div className="flex flex-col items-center gap-2">
+          <svg className="w-16 h-16 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10M12 2v20M2 12h20"/></svg>
+          <span className="text-sm font-extrabold tracking-wide uppercase">Fútbol Profesional</span>
+        </div>
+      )}
+      {tipo === "tenis" && (
+        <div className="flex flex-col items-center gap-2">
+          <svg className="w-16 h-16 text-lime-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M4.93 4.93l14.14 14.14"/></svg>
+          <span className="text-sm font-extrabold tracking-wide uppercase">Deporte de Raqueta</span>
+        </div>
+      )}
+      {tipo === "olimpiadas" && (
+        <div className="flex flex-col items-center gap-2">
+          <svg className="w-16 h-16 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          <span className="text-sm font-extrabold tracking-wide uppercase">Juegos Olímpicos</span>
+        </div>
+      )}
+      {tipo === "rio" && (
+        <div className="flex flex-col items-center gap-2">
+          <svg className="w-16 h-16 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 8 5 10.5 5S14 7 16.5 7s3.5-2 6-2M2 12c.6.5 1.2 1 2.5 1 2.5 0 3.5-2 6-2s3.5 2 6 2 3.5-2 6-2M2 18c.6.5 1.2 1 2.5 1 2.5 0 3.5-2 6-2s3.5 2 6 2 3.5-2 6-2"/></svg>
+          <span className="text-sm font-extrabold tracking-wide uppercase">Río Caudaloso</span>
+        </div>
+      )}
+      {tipo === "continente" && (
+        <div className="flex flex-col items-center gap-2">
+          <svg className="w-16 h-16 text-orange-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polygon points="12 2 2 7l10 5 10-5-10-5z"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          <span className="text-sm font-extrabold tracking-wide uppercase">Continente / Región</span>
+        </div>
+      )}
+      {tipo === "montana" && (
+        <div className="flex flex-col items-center gap-2">
+          <svg className="w-16 h-16 text-purple-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M8 3l4 8 5-5 5 15H2L8 3z"/></svg>
+          <span className="text-sm font-extrabold tracking-wide uppercase">Cumbre Montañosa</span>
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -309,7 +372,7 @@ function Juego({ categoria, onFin, onSalir }) {
       <Barra porcentaje={(tiempo * 100) / TIEMPO_PREGUNTA} />
 
       <div className="imagen-pregunta" role="img" aria-label={pregunta.alt}>
-        <div className="text-center font-bold text-lg px-4">{pregunta.alt}</div>
+        <PreguntaImagen tipo={pregunta.tipoImagen} />
         {flotante !== "" && <div className="puntos-flotantes">{flotante}</div>}
       </div>
 
@@ -348,19 +411,21 @@ function TarjetaSorteo({ sorteo, misBoletos, onParticipar }) {
 /* ---------- App principal ---------- */
 
 export default function App() {
-  const [pantalla, setPantalla] = useState("login");
+  const [pantalla, setPantalla] = useState("inicio");
   const [puntos, setPuntos] = useState(480);
   const [movimientos, setMovimientos] = useState([
-    { fecha: "07 Dic", concepto: "Trivia Cine", monto: 60 },
-    { fecha: "05 Dic", concepto: "Canje entradas", monto: -100 },
-    { fecha: "03 Dic", concepto: "Trivia Cultura general", monto: 90 },
+    { fecha: "07 Dic 2026", concepto: "Trivia Cine", monto: 60 },
+    { fecha: "05 Dic 2026", concepto: "Canje entradas", monto: -300 },
+    { fecha: "03 Dic 2026", concepto: "Trivia Cultura general", monto: 90 },
   ]);
   const [categoria, setCategoria] = useState(CATEGORIAS[0]);
   const [resultado, setResultado] = useState(null);
   const [modal, setModal] = useState(null);
   const [toast, setToast] = useState("");
   const [boletos, setBoletos] = useState({});
-  const [misPremios, setMisPremios] = useState([]);
+  const [misPremios, setMisPremios] = useState([
+    { nombre: "2 entradas de cine", puntos: 300, codigo: "TRV-4821", fechaHora: "05 Dic 2026, 18:30" }
+  ]);
   const [alias, setAlias] = useState("Josue_ec");
   const [avatarUrl, setAvatarUrl] = useState("");
   const [notificar, setNotificar] = useState(true);
@@ -368,10 +433,24 @@ export default function App() {
   const [darkMode, setDarkMode] = useState(false);
   const [sonido, setSonido] = useState(true);
 
-  // Estados de configuración (desplegable desde arriba)
+  // Estados de configuración (drawer)
   const [settingsAbierto, setSettingsAbierto] = useState(false);
   const [menuTemaAbierto, setMenuTemaAbierto] = useState(false);
   const [menuNotifAbierto, setMenuNotifAbierto] = useState(false);
+
+  // Estado para tarjeta de premios canjeados
+  const [premiosModalAbierto, setPremiosModalAbierto] = useState(false);
+
+  // Estado para paquete seleccionado en compra
+  const [paqueteSeleccionado, setPaqueteSeleccionado] = useState(null);
+
+  // Campos de formulario de tarjeta de crédito
+  const [numTarjeta, setNumTarjeta] = useState("4532 •••• •••• 8921");
+  const [nombreTitular, setNombreTitular] = useState("Josue Ecuador");
+  const [fechaExp, setFechaExp] = useState("12/28");
+  const [cvv, setCvv] = useState("389");
+  const [cedula, setCedula] = useState("1723456789");
+  const [correo, setCorreo] = useState("josue@triviaworld.com");
 
   useEffect(() => {
     if (darkMode) {
@@ -392,15 +471,17 @@ export default function App() {
 
   function mover(concepto, monto) {
     setPuntos((p) => p + monto);
-    setMovimientos((m) => [{ fecha: "Hoy", concepto: concepto, monto: monto }, ...m]);
+    const ahora = new Date();
+    const fechaStr = ahora.toLocaleDateString("es-ES", { day: '2-digit', month: 'short', year: 'numeric' });
+    setMovimientos((m) => [{ fecha: fechaStr, concepto: concepto, monto: monto }, ...m]);
   }
 
   function faltanPuntos() {
     setModal({
       titulo: "Puntos insuficientes",
-      texto: "No alcanzas con tu saldo actual. Sigue jugando en las categorías para ganar más puntos.",
-      textoOk: "Entendido",
-      onOk: () => ir("inicio"),
+      texto: "No alcanzas con tu saldo actual. Puedes comprar más puntos o seguir jugando.",
+      textoOk: "Comprar puntos",
+      onOk: () => ir("comprar"),
     });
   }
 
@@ -448,10 +529,23 @@ export default function App() {
       onOk: () => {
         mover("Canje: " + premio.nombre, -premio.puntos);
         const codigo = "TRV-" + Math.floor(1000 + Math.random() * 9000);
-        setMisPremios([{ nombre: premio.nombre, puntos: premio.puntos, codigo: codigo }, ...misPremios]);
-        mostrarToast("Premio canjeado. Revisa tu comprobante");
+        const ahora = new Date();
+        const fechaHora = ahora.toLocaleDateString("es-ES", { day: '2-digit', month: 'short', year: 'numeric' }) + ", " + ahora.toLocaleTimeString("es-ES", { hour: '2-digit', minute: '2-digit' });
+        setMisPremios([{ nombre: premio.nombre, puntos: premio.puntos, codigo: codigo, fechaHora: fechaHora }, ...misPremios]);
+        mostrarToast("Premio canjeado con éxito. Revisa «Premios canjeados»");
       },
     });
+  }
+
+  function procesarPago(e) {
+    e.preventDefault();
+    if (!numTarjeta || !nombreTitular || !cvv || !cedula || !correo) {
+      mostrarToast("Por favor completa todos los datos de pago");
+      return;
+    }
+    mover("Compra de puntos (" + paqueteSeleccionado.puntos + " pts)", paqueteSeleccionado.puntos);
+    mostrarToast("¡+" + paqueteSeleccionado.puntos + " pts acreditados con éxito!");
+    ir("wallet");
   }
 
   function handleAvatarChange(e) {
@@ -460,56 +554,6 @@ export default function App() {
       const url = URL.createObjectURL(file);
       setAvatarUrl(url);
     }
-  }
-
-  /* ----- Pantallas de acceso ----- */
-
-  function Acceso() {
-    const esRegistro = pantalla === "registro";
-    const esRecuperar = pantalla === "recuperar";
-    let titulo = "Inicia sesión";
-    let boton = "Entrar";
-    if (esRegistro) { titulo = "Crea tu cuenta"; boton = "Crear cuenta"; }
-    if (esRecuperar) { titulo = "Recupera tu contraseña"; boton = "Enviar enlace"; }
-
-    function enviar() {
-      if (esRecuperar) {
-        mostrarToast("Enlace de recuperación enviado");
-        ir("login");
-      } else {
-        ir("inicio");
-      }
-    }
-
-    return (
-      <div className="pantalla acceso">
-        <div className="logo">
-          <IconGlobe className="w-8 h-8" />
-          <span>Trivia<b>World</b></span>
-        </div>
-        <h1>{titulo}</h1>
-        {esRegistro && <input className="campo" placeholder="Nombre completo" />}
-        <input className="campo" placeholder="Correo electrónico" type="email" />
-        {!esRecuperar && <input className="campo" placeholder="Contraseña" type="password" />}
-        {esRegistro && (
-          <label className="check"><input type="checkbox" defaultChecked /> Acepto los Términos y la Privacidad</label>
-        )}
-        <button className="btn grande" onClick={enviar}>{boton}</button>
-
-        {!esRecuperar && (
-          <div className="sso">
-            <button className="btn btn-claro" onClick={() => ir("inicio")}>Continuar con Google</button>
-            <button className="btn btn-claro" onClick={() => ir("inicio")}>Continuar con Apple</button>
-          </div>
-        )}
-
-        <div className="enlaces">
-          {pantalla !== "login" && <button className="enlace" onClick={() => ir("login")}>Ya tengo cuenta</button>}
-          {pantalla !== "registro" && <button className="enlace" onClick={() => ir("registro")}>Crear cuenta</button>}
-          {pantalla === "login" && <button className="enlace" onClick={() => ir("recuperar")}>¿Olvidaste tu contraseña?</button>}
-        </div>
-      </div>
-    );
   }
 
   /* ----- Pantallas internas ----- */
@@ -561,7 +605,9 @@ export default function App() {
   function DetalleCategoria() {
     return (
       <div className="pantalla centrado">
-        <button className="btn-icono atras" onClick={() => ir("inicio")} aria-label="Volver">←</button>
+        <button className="btn-icono atras" onClick={() => ir("inicio")} aria-label="Volver">
+          <IconArrowLeft className="w-5 h-5" />
+        </button>
         <div className="portada">
           {categoria.id === "general" && <IconGlobe className="w-16 h-16" />}
           {categoria.id === "deportes" && <IconSoccer className="w-16 h-16" />}
@@ -569,7 +615,7 @@ export default function App() {
         </div>
         <h1>{categoria.nombre}</h1>
         <p className="suave">{categoria.descripcion}</p>
-        <p>3 preguntas · 15 s por pregunta · +10 pts por acierto</p>
+        <p>3 preguntas ilustradas · 15 s por pregunta · +10 pts por acierto</p>
         <button className="btn grande" onClick={() => ir("juego")}>Empezar partida</button>
       </div>
     );
@@ -617,12 +663,86 @@ export default function App() {
         <div className="saldo">
           <p>Saldo total disponible</p>
           <p className="gran-numero">{puntos} pts</p>
-          <p className="suave text-xs">Gana más puntos participando en las trivias diarias.</p>
+          <button className="btn mt-2 bg-[#C0091E] text-white" onClick={() => ir("comprar")}>Comprar puntos</button>
         </div>
         <h2>Progreso hacia premios</h2>
         <div className="tarjeta">{metas}</div>
         <h2>Movimientos recientes</h2>
         <div className="tarjeta">{filas}</div>
+      </div>
+    );
+  }
+
+  function Comprar() {
+    const items = PAQUETES.map((p) => (
+      <button key={p.id} className="paquete flex justify-between items-center bg-white border-2 border-[var(--borde)] rounded-2xl p-4 text-left w-full hover:border-[var(--primario)] transition-all" onClick={() => { setPaqueteSeleccionado(p); ir("checkout"); }}>
+        <div>
+          <span className="font-extrabold text-xl text-[var(--tinta)]">{p.puntos} pts</span>
+          <p className="text-sm text-[var(--suave)]">{p.descripcion}</p>
+        </div>
+        <span className="bg-[var(--tinta)] text-white font-extrabold px-4 py-2 rounded-xl">{p.precio}</span>
+      </button>
+    ));
+
+    return (
+      <div className="pantalla">
+        <button className="btn-icono atras" onClick={() => ir("wallet")} aria-label="Volver">
+          <IconArrowLeft className="w-5 h-5" />
+        </button>
+        <h1>Comprar puntos</h1>
+        <p className="suave">Elige un paquete de puntos para recargar tu wallet instantáneamente.</p>
+        <div className="flex flex-col gap-3 mt-2">{items}</div>
+      </div>
+    );
+  }
+
+  function Checkout() {
+    if (!paqueteSeleccionado) {
+      return (
+        <div className="pantalla centrado">
+          <p>No se ha seleccionado ningún paquete.</p>
+          <button className="btn" onClick={() => ir("comprar")}>Volver a paquetes</button>
+        </div>
+      );
+    }
+
+    return (
+      <div className="pantalla">
+        <button className="btn-icono atras" onClick={() => ir("comprar")} aria-label="Volver">
+          <IconArrowLeft className="w-5 h-5" />
+        </button>
+        <h1>Pago seguro</h1>
+        <p className="suave">Estás adquiriendo <strong>{paqueteSeleccionado.puntos} pts</strong> por <strong>{paqueteSeleccionado.precio}</strong>.</p>
+        
+        <form onSubmit={procesarPago} className="tarjeta flex flex-col gap-3 mt-2">
+          <div>
+            <label className="etiqueta">Número de tarjeta</label>
+            <input className="campo mt-1" value={numTarjeta} onChange={(e) => setNumTarjeta(e.target.value)} placeholder="4532 •••• •••• ••••" required />
+          </div>
+          <div>
+            <label className="etiqueta">Nombre del titular de la tarjeta</label>
+            <input className="campo mt-1" value={nombreTitular} onChange={(e) => setNombreTitular(e.target.value)} placeholder="Nombre completo" required />
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="etiqueta">Fecha de caducidad</label>
+              <input className="campo mt-1" value={fechaExp} onChange={(e) => setFechaExp(e.target.value)} placeholder="MM/AA" required />
+            </div>
+            <div>
+              <label className="etiqueta">CVV</label>
+              <input className="campo mt-1" value={cvv} onChange={(e) => setCvv(e.target.value)} placeholder="123" type="password" maxLength="4" required />
+            </div>
+          </div>
+          <div>
+            <label className="etiqueta">Número de cédula</label>
+            <input className="campo mt-1" value={cedula} onChange={(e) => setCedula(e.target.value)} placeholder="Cédula de identidad" required />
+          </div>
+          <div>
+            <label className="etiqueta">Correo electrónico</label>
+            <input className="campo mt-1" value={correo} onChange={(e) => setCorreo(e.target.value)} placeholder="correo@ejemplo.com" type="email" required />
+          </div>
+          <button type="submit" className="btn grande mt-3">Pagar {paqueteSeleccionado.precio}</button>
+        </form>
       </div>
     );
   }
@@ -658,13 +778,6 @@ export default function App() {
       </div>
     ));
 
-    const mios = misPremios.map((mp, i) => (
-      <div key={i} className="fila">
-        <span>{mp.nombre}</span>
-        <span className="codigo">{mp.codigo}</span>
-      </div>
-    ));
-
     return (
       <div className="pantalla">
         <div className="cabecera">
@@ -672,10 +785,7 @@ export default function App() {
           <ChipPuntos puntos={puntos} onClick={() => ir("wallet")} />
         </div>
         {lista}
-        <h2>Mis premios canjeados</h2>
-        <div className="tarjeta">
-          {misPremios.length === 0 ? <p className="suave">Aún no has canjeado premios.</p> : mios}
-        </div>
+        <button className="btn btn-claro grande" onClick={() => setPremiosModalAbierto(true)}>Ver premios canjeados</button>
       </div>
     );
   }
@@ -706,7 +816,9 @@ export default function App() {
 
     return (
       <div className="pantalla">
-        <button className="btn-icono atras" onClick={() => ir("sorteos")} aria-label="Volver">←</button>
+        <button className="btn-icono atras" onClick={() => ir("sorteos")} aria-label="Volver">
+          <IconArrowLeft className="w-5 h-5" />
+        </button>
         <h1>Ganadores recientes</h1>
         <div className="tarjeta">{lista}</div>
         <h2>Mis participaciones</h2>
@@ -751,7 +863,9 @@ export default function App() {
         </div>
 
         <div className="mt-auto pt-4 pb-2">
-          <button className="btn grande" onClick={() => setSettingsAbierto(true)}>Abrir configuración</button>
+          <button className="btn grande bg-[var(--primario)] text-white" onClick={() => setPremiosModalAbierto(true)}>
+            Premios canjeados
+          </button>
         </div>
       </div>
     );
@@ -768,7 +882,9 @@ export default function App() {
     ));
     return (
       <div className="pantalla">
-        <button className="btn-icono atras" onClick={() => ir("inicio")} aria-label="Volver">←</button>
+        <button className="btn-icono atras" onClick={() => ir("inicio")} aria-label="Volver">
+          <IconArrowLeft className="w-5 h-5" />
+        </button>
         <h1>Notificaciones</h1>
         <div className="tarjeta">{lista}</div>
       </div>
@@ -778,19 +894,20 @@ export default function App() {
   /* ----- Selección de pantalla ----- */
 
   let contenido = null;
-  if (pantalla === "login" || pantalla === "registro" || pantalla === "recuperar") contenido = Acceso();
-  else if (pantalla === "inicio") contenido = Inicio();
+  if (pantalla === "inicio") contenido = Inicio();
   else if (pantalla === "categoria") contenido = DetalleCategoria();
   else if (pantalla === "juego") contenido = <Juego key={categoria.id} categoria={categoria} onFin={terminarJuego} onSalir={() => ir("categoria")} />;
   else if (pantalla === "resultado") contenido = Resultado();
   else if (pantalla === "wallet") contenido = Wallet();
+  else if (pantalla === "comprar") contenido = Comprar();
+  else if (pantalla === "checkout") contenido = Checkout();
   else if (pantalla === "sorteos") contenido = Sorteos();
   else if (pantalla === "premios") contenido = Premios();
   else if (pantalla === "ganadores") contenido = Ganadores();
   else if (pantalla === "perfil") contenido = Perfil();
   else if (pantalla === "notificaciones") contenido = Notificaciones();
 
-  const sinBarra = pantalla === "login" || pantalla === "registro" || pantalla === "recuperar" || pantalla === "juego";
+  const sinBarra = pantalla === "juego";
 
   const pestañas = [
     { id: "inicio", icono: <IconHome className="w-5 h-5" />, texto: "Inicio" },
@@ -816,6 +933,36 @@ export default function App() {
       {!sinBarra && <nav className="barra-inferior">{botonesBarra}</nav>}
       {toast !== "" && <div className="toast">{toast}</div>}
       <Modal modal={modal} onCerrar={() => setModal(null)} />
+
+      {/* Modal de Premios Canjeados */}
+      {premiosModalAbierto && (
+        <div className="modal-fondo" onClick={() => setPremiosModalAbierto(false)}>
+          <div className="modal max-w-md" onClick={(e) => e.stopPropagation()}>
+            <div className="flex justify-between items-center border-b pb-3">
+              <h3 className="m-0 text-xl font-bold">Premios canjeados</h3>
+              <button className="btn-icono" onClick={() => setPremiosModalAbierto(false)}>
+                <IconClose className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="flex flex-col gap-3 max-h-60 overflow-y-auto">
+              {misPremios.length === 0 ? (
+                <p className="suave text-center py-4">Aún no has canjeado ningún premio.</p>
+              ) : (
+                misPremios.map((mp, i) => (
+                  <div key={i} className="fila flex justify-between items-center bg-gray-50 dark:bg-[#2b2b2b] p-3 rounded-xl border">
+                    <div>
+                      <strong className="block">{mp.nombre}</strong>
+                      <p className="suave text-xs">{mp.fechaHora}</p>
+                    </div>
+                    <span className="codigo">{mp.codigo}</span>
+                  </div>
+                ))
+              )}
+            </div>
+            <button className="btn grande mt-2" onClick={() => setPremiosModalAbierto(false)}>Cerrar</button>
+          </div>
+        </div>
+      )}
 
       {/* Drawer de Configuración (desplegable desde arriba) */}
       {settingsAbierto && (
@@ -902,9 +1049,6 @@ export default function App() {
               <div className="flex flex-col gap-2 mt-2">
                 <button className="btn" onClick={() => { setSettingsAbierto(false); mostrarToast("Cambios guardados correctamente"); }}>
                   Guardar cambios
-                </button>
-                <button className="btn btn-claro text-red-600 border-red-300" onClick={() => { setSettingsAbierto(false); ir("login"); }}>
-                  <IconLogout className="w-4 h-4 inline mr-1" /> Cerrar sesión
                 </button>
               </div>
             </div>

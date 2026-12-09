@@ -1,28 +1,88 @@
-// Datos simulados: sin emojis, textos claros.
+// Datos simulados (quemados): sin emojis, textos claros y completos.
 
 export const CATEGORIAS = [
-  { id: "general", nombre: "Cultura general", color: "#C0091E", descripcion: "Preguntas variadas sobre el mundo." },
-  { id: "deportes", nombre: "Deportes", color: "#453831", descripcion: "Fútbol, olimpiadas y récords." },
-  { id: "geografia", nombre: "Geografía", color: "#75685F", descripcion: "Países, capitales, ríos y montañas." },
+  { id: "general", nombre: "Cultura general", color: "#C0091E", descripcion: "Preguntas variadas sobre monumentos y geografía mundial." },
+  { id: "deportes", nombre: "Deportes", color: "#453831", descripcion: "Fútbol, olimpiadas y récords deportivos." },
+  { id: "geografia", nombre: "Geografía", color: "#75685F", descripcion: "Países, capitales, ríos y cumbres montañosas." },
 ];
 
 export const PREGUNTAS = {
   general: [
-    { texto: "¿Qué monumento aparece en la imagen?", alt: "Torre de hierro en París", opciones: ["Torre Eiffel", "Big Ben", "Torre de Pisa", "Space Needle"], correcta: 0 },
-    { texto: "¿Cuál es el océano más grande del planeta?", alt: "Olas del océano", opciones: ["Atlántico", "Índico", "Pacífico", "Ártico"], correcta: 2 },
-    { texto: "¿Cuál es la capital de Ecuador?", alt: "Montañas de los Andes", opciones: ["Guayaquil", "Quito", "Cuenca", "Loja"], correcta: 1 },
+    { 
+      texto: "¿Qué monumento histórico aparece representado?", 
+      alt: "Torre Eiffel en París", 
+      tipoImagen: "monumento", 
+      opciones: ["Torre Eiffel", "Big Ben", "Torre de Pisa", "Space Needle"], 
+      correcta: 0 
+    },
+    { 
+      texto: "¿Cuál es el océano más grande del planeta Tierra?", 
+      alt: "Océano Pacífico", 
+      tipoImagen: "oceano", 
+      opciones: ["Atlántico", "Índico", "Pacífico", "Ártico"], 
+      correcta: 2 
+    },
+    { 
+      texto: "¿Cuál es la capital oficial de Ecuador?", 
+      alt: "Ciudad de Quito", 
+      tipoImagen: "capital", 
+      opciones: ["Guayaquil", "Quito", "Cuenca", "Loja"], 
+      correcta: 1 
+    },
   ],
   deportes: [
-    { texto: "¿Cuántos jugadores tiene un equipo de fútbol en cancha?", alt: "Arco de fútbol", opciones: ["9", "10", "11", "12"], correcta: 2 },
-    { texto: "¿En qué deporte se usa una raqueta y una red?", alt: "Pelota de tenis", opciones: ["Tenis", "Básquet", "Béisbol", "Rugby"], correcta: 0 },
-    { texto: "¿Cada cuántos años se celebran los Juegos Olímpicos de verano?", alt: "Medalla de oro", opciones: ["2", "3", "4", "5"], correcta: 2 },
+    { 
+      texto: "¿Cuántos jugadores tiene un equipo de fútbol en el terreno de juego?", 
+      alt: "Cancha de Fútbol", 
+      tipoImagen: "futbol", 
+      opciones: ["9", "10", "11", "12"], 
+      correcta: 2 
+    },
+    { 
+      texto: "¿En qué deporte se utiliza una raqueta y una red divisoria?", 
+      alt: "Tenis profesional", 
+      tipoImagen: "tenis", 
+      opciones: ["Tenis", "Básquet", "Béisbol", "Rugby"], 
+      correcta: 0 
+    },
+    { 
+      texto: "¿Cada cuántos años se celebran los Juegos Olímpicos de verano?", 
+      alt: "Medalla olímpica", 
+      tipoImagen: "olimpiadas", 
+      opciones: ["2", "3", "4", "5"], 
+      correcta: 2 
+    },
   ],
   geografia: [
-    { texto: "¿Cuál es el río más caudaloso del mundo?", alt: "Selva amazónica", opciones: ["Nilo", "Amazonas", "Misisipi", "Yangtsé"], correcta: 1 },
-    { texto: "¿En qué continente está Egipto?", alt: "Desierto con pirámides", opciones: ["Asia", "Europa", "África", "Oceanía"], correcta: 2 },
-    { texto: "¿Cuál es la montaña más alta del mundo?", alt: "Cumbre nevada", opciones: ["K2", "Everest", "Aconcagua", "Kilimanjaro"], correcta: 1 },
+    { 
+      texto: "¿Cuál es el río más caudaloso del mundo?", 
+      alt: "Río Amazonas", 
+      tipoImagen: "rio", 
+      opciones: ["Nilo", "Amazonas", "Misisipi", "Yangtsé"], 
+      correcta: 1 
+    },
+    { 
+      texto: "¿En qué continente se encuentra ubicado Egipto?", 
+      alt: "Pirámides de Egipto", 
+      tipoImagen: "continente", 
+      opciones: ["Asia", "Europa", "África", "Oceanía"], 
+      correcta: 2 
+    },
+    { 
+      texto: "¿Cuál es la montaña más alta del mundo?", 
+      alt: "Monte Everest", 
+      tipoImagen: "montana", 
+      opciones: ["K2", "Everest", "Aconcagua", "Kilimanjaro"], 
+      correcta: 1 
+    },
   ],
 };
+
+export const PAQUETES = [
+  { id: 1, precio: "$1.99", puntos: 200, descripcion: "Paquete inicial" },
+  { id: 2, precio: "$4.99", puntos: 600, descripcion: "Paquete popular" },
+  { id: 3, precio: "$9.99", puntos: 1500, descripcion: "Paquete experto" },
+];
 
 export const PREMIOS = [
   { id: 1, nombre: "2 entradas de cine", puntos: 300, detalle: "Válido en salas participantes por 30 días." },
