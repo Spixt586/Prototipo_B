@@ -719,7 +719,7 @@ export default function App() {
 
   function Perfil() {
     return (
-      <div className="pantalla flex-1 flex flex-col justify-between h-full">
+      <div className="pantalla perfil">
         <div className="flex flex-col gap-4">
           <div className="cabecera">
             <h1>Perfil de usuario</h1>
@@ -750,9 +750,7 @@ export default function App() {
           </div>
         </div>
 
-        <div className="mt-auto pt-4 pb-2">
-          <button className="btn grande" onClick={() => setSettingsAbierto(true)}>Abrir configuración</button>
-        </div>
+        <button className="btn grande" onClick={() => setSettingsAbierto(true)}>Abrir configuración</button>
       </div>
     );
   }
