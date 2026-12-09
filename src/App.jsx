@@ -185,62 +185,15 @@ function IconVolume({ className }) {
   );
 }
 
-/* Componente de ilustración para preguntas de trivia */
-function PreguntaImagen({ tipo }) {
+/* Componente para mostrar la imagen real de la pregunta */
+function PreguntaImagen({ pregunta }) {
   return (
-    <div className="w-full h-full flex flex-col items-center justify-center text-white p-4 text-center">
-      {tipo === "monumento" && (
-        <div className="flex flex-col items-center gap-2">
-          <svg className="w-16 h-16 text-[#C0091E]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg>
-          <span className="text-sm font-extrabold tracking-wide uppercase">Monumento Histórico</span>
-        </div>
-      )}
-      {tipo === "oceano" && (
-        <div className="flex flex-col items-center gap-2">
-          <svg className="w-16 h-16 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M2 12c2.5 2 5 2 7.5 0s5-2 7.5 0 5 2 7.5 0M2 17c2.5 2 5 2 7.5 0s5-2 7.5 0 5 2 7.5 0M2 7c2.5 2 5 2 7.5 0s5-2 7.5 0 5 2 7.5 0"/></svg>
-          <span className="text-sm font-extrabold tracking-wide uppercase">Océano Global</span>
-        </div>
-      )}
-      {tipo === "capital" && (
-        <div className="flex flex-col items-center gap-2">
-          <svg className="w-16 h-16 text-yellow-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9v2M15 9v2M9 13v2M15 13v2"/></svg>
-          <span className="text-sm font-extrabold tracking-wide uppercase">Capital de País</span>
-        </div>
-      )}
-      {tipo === "futbol" && (
-        <div className="flex flex-col items-center gap-2">
-          <svg className="w-16 h-16 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10M12 2v20M2 12h20"/></svg>
-          <span className="text-sm font-extrabold tracking-wide uppercase">Fútbol Profesional</span>
-        </div>
-      )}
-      {tipo === "tenis" && (
-        <div className="flex flex-col items-center gap-2">
-          <svg className="w-16 h-16 text-lime-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M4.93 4.93l14.14 14.14"/></svg>
-          <span className="text-sm font-extrabold tracking-wide uppercase">Deporte de Raqueta</span>
-        </div>
-      )}
-      {tipo === "olimpiadas" && (
-        <div className="flex flex-col items-center gap-2">
-          <svg className="w-16 h-16 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
-          <span className="text-sm font-extrabold tracking-wide uppercase">Juegos Olímpicos</span>
-        </div>
-      )}
-      {tipo === "rio" && (
-        <div className="flex flex-col items-center gap-2">
-          <svg className="w-16 h-16 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 8 5 10.5 5S14 7 16.5 7s3.5-2 6-2M2 12c.6.5 1.2 1 2.5 1 2.5 0 3.5-2 6-2s3.5 2 6 2 3.5-2 6-2M2 18c.6.5 1.2 1 2.5 1 2.5 0 3.5-2 6-2s3.5 2 6 2 3.5-2 6-2"/></svg>
-          <span className="text-sm font-extrabold tracking-wide uppercase">Río Caudaloso</span>
-        </div>
-      )}
-      {tipo === "continente" && (
-        <div className="flex flex-col items-center gap-2">
-          <svg className="w-16 h-16 text-orange-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polygon points="12 2 2 7l10 5 10-5-10-5z"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-          <span className="text-sm font-extrabold tracking-wide uppercase">Continente / Región</span>
-        </div>
-      )}
-      {tipo === "montana" && (
-        <div className="flex flex-col items-center gap-2">
-          <svg className="w-16 h-16 text-purple-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M8 3l4 8 5-5 5 15H2L8 3z"/></svg>
-          <span className="text-sm font-extrabold tracking-wide uppercase">Cumbre Montañosa</span>
+    <div className="w-full h-full relative overflow-hidden">
+      {pregunta.imagenUrl ? (
+        <img src={pregunta.imagenUrl} alt={pregunta.alt} className="w-full h-full object-cover" />
+      ) : (
+        <div className="w-full h-full bg-[#2B211C] flex items-center justify-center text-white font-bold">
+          {pregunta.alt}
         </div>
       )}
     </div>
@@ -372,7 +325,7 @@ function Juego({ categoria, onFin, onSalir }) {
       <Barra porcentaje={(tiempo * 100) / TIEMPO_PREGUNTA} />
 
       <div className="imagen-pregunta" role="img" aria-label={pregunta.alt}>
-        <PreguntaImagen tipo={pregunta.tipoImagen} />
+        <PreguntaImagen pregunta={pregunta} />
         {flotante !== "" && <div className="puntos-flotantes">{flotante}</div>}
       </div>
 
