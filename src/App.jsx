@@ -964,12 +964,12 @@ export default function App() {
         </div>
       )}
 
-      {/* Drawer de Configuración (desplegable desde arriba) */}
+      {/* Tarjeta emergente de Configuración */}
       {settingsAbierto && (
-        <div className="drawer-fondo" onClick={() => setSettingsAbierto(false)}>
-          <div className="drawer" onClick={(e) => e.stopPropagation()}>
-            <div className="drawer-cabecera">
-              <h2 className="m-0 text-xl font-bold">Configuración</h2>
+        <div className="modal-fondo" onClick={() => setSettingsAbierto(false)}>
+          <div className="modal max-w-md max-h-[85vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+            <div className="flex justify-between items-center border-b pb-3">
+              <h3 className="m-0 text-xl font-bold">Configuración</h3>
               <button className="btn-icono" onClick={() => setSettingsAbierto(false)}>
                 <IconClose className="w-5 h-5" />
               </button>
