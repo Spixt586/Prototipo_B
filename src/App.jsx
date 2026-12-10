@@ -162,8 +162,6 @@ function IconArrowLeft({ className }) {
   );
 }
 
-
-
 function IconPalette({ className }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -181,6 +179,62 @@ function IconVolume({ className }) {
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
       <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+    </svg>
+  );
+}
+
+function IconEdit({ className }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+      <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+    </svg>
+  );
+}
+
+function IconPlus({ className }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <line x1="12" y1="5" x2="12" y2="19"></line>
+      <line x1="5" y1="12" x2="19" y2="12"></line>
+    </svg>
+  );
+}
+
+function IconTrash({ className }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <polyline points="3 6 5 6 21 6"></polyline>
+      <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+    </svg>
+  );
+}
+
+function IconChart({ className }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <line x1="18" y1="20" x2="18" y2="10"></line>
+      <line x1="12" y1="20" x2="12" y2="4"></line>
+      <line x1="6" y1="20" x2="6" y2="14"></line>
+    </svg>
+  );
+}
+
+function IconShield({ className }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+    </svg>
+  );
+}
+
+function IconUsers({ className }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+      <circle cx="9" cy="7" r="4"></circle>
+      <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+      <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
     </svg>
   );
 }
@@ -364,7 +418,7 @@ function TarjetaSorteo({ sorteo, misBoletos, onParticipar }) {
 /* ---------- App principal ---------- */
 
 export default function App() {
-  const [pantalla, setPantalla] = useState("inicio");
+  const [pantalla, setPantalla] = useState("login");
   const [puntos, setPuntos] = useState(480);
   const [movimientos, setMovimientos] = useState([
     { fecha: "07 Dic 2026", concepto: "Trivia Cine", monto: 60 },
@@ -386,15 +440,26 @@ export default function App() {
   const [darkMode, setDarkMode] = useState(false);
   const [sonido, setSonido] = useState(true);
 
-  // Estados de configuración (drawer)
+  // Estados de autenticación (Login / Registro con TyC)
+  const [loginEmail, setLoginEmail] = useState("");
+  const [loginPassword, setLoginPassword] = useState("");
+  const [aceptaTycLogin, setAceptaTycLogin] = useState(true);
+
+  const [regUsuario, setRegUsuario] = useState("");
+  const [regEmail, setRegEmail] = useState("");
+  const [regPassword, setRegPassword] = useState("");
+  const [aceptaTycReg, setAceptaTycReg] = useState(false);
+
+  // Rol de usuario actual ('user' o 'admin')
+  const [rol, setRol] = useState("user");
+
+  // Estados de configuración (drawer / modal)
   const [settingsAbierto, setSettingsAbierto] = useState(false);
   const [menuTemaAbierto, setMenuTemaAbierto] = useState(false);
   const [menuNotifAbierto, setMenuNotifAbierto] = useState(false);
-
-  // Estado para tarjeta de premios canjeados
   const [premiosModalAbierto, setPremiosModalAbierto] = useState(false);
 
-  // Estado para paquete seleccionado en compra
+  // Estado para paquete seleccionado en compra de puntos
   const [paqueteSeleccionado, setPaqueteSeleccionado] = useState(null);
 
   // Campos de formulario de tarjeta de crédito
@@ -404,6 +469,45 @@ export default function App() {
   const [cvv, setCvv] = useState("389");
   const [cedula, setCedula] = useState("1723456789");
   const [correo, setCorreo] = useState("josue@triviaworld.com");
+
+  // Estado de administración (Admin Console)
+  const [adminTab, setAdminTab] = useState("usuarios"); // 'usuarios' | 'premios' | 'sorteos' | 'reportes' | 'auditoria'
+  const [listaUsuarios, setListaUsuarios] = useState([
+    { id: 1, nombre: "Josue_ec", email: "josue@triviaworld.com", puntos: 480, rol: "Usuario" },
+    { id: 2, nombre: "Admin Master", email: "admin@triviaworld.com", puntos: 9999, rol: "Administrador" },
+    { id: 3, nombre: "Maria_92", email: "maria@triviaworld.com", puntos: 350, rol: "Usuario" },
+  ]);
+  const [listaPremiosAdmin, setListaPremiosAdmin] = useState(PREMIOS);
+  const [listaSorteosAdmin, setListaSorteosAdmin] = useState(SORTEOS);
+  const [reporteFiltro, setReporteFiltro] = useState("historico");
+  const [auditoriaLogs, setAuditoriaLogs] = useState([
+    { id: "AUD-101", entidad: "Premios", accion: "Canje de premio", detalle: "Usuario Josue_ec canjeó '2 entradas de cine' (-300 pts)", fechaHora: "08 Dic 2026, 18:30", admin: "Josue_ec (Cliente)" },
+    { id: "AUD-102", entidad: "Wallet", accion: "Compra de puntos", detalle: "Usuario Josue_ec compró paquete 600 pts (+600 pts, Tarjeta terminada en 8921)", fechaHora: "07 Dic 2026, 14:10", admin: "Josue_ec (Cliente)" },
+    { id: "AUD-103", entidad: "Wallet", accion: "Modificación de saldo", detalle: "Saldo de Josue_ec modificado de 400 pts a 480 pts (+80 pts por Trivia Cultura General)", fechaHora: "07 Dic 2026, 12:00", admin: "admin@triviaworld.com" },
+    { id: "AUD-104", entidad: "Catálogo", accion: "Actualización de stock", detalle: "Modificación de detalles en premio 'Combo de comida rápida'", fechaHora: "06 Dic 2026, 09:15", admin: "admin@triviaworld.com" },
+    { id: "AUD-105", entidad: "Usuario", accion: "Cambio de rol", detalle: "Asignación de rol Administrador a Admin Master", fechaHora: "01 Dic 2026, 08:00", admin: "admin@triviaworld.com" }
+  ]);
+
+  const [editandoPremio, setEditandoPremio] = useState(null);
+  const [editandoSorteo, setEditandoSorteo] = useState(null);
+  const [editandoUsuario, setEditandoUsuario] = useState(null);
+
+  function registrarAuditoria(entidad, accion, detalle) {
+    const ahora = new Date();
+    const fechaHora = ahora.toLocaleDateString("es-ES", { day: '2-digit', month: 'short', year: 'numeric' }) + ", " + ahora.toLocaleTimeString("es-ES", { hour: '2-digit', minute: '2-digit' });
+    const nuevoLog = {
+      id: "AUD-" + Math.floor(1000 + Math.random() * 9000),
+      entidad,
+      accion,
+      detalle,
+      fechaHora,
+      admin: alias || "admin@triviaworld.com"
+    };
+    setAuditoriaLogs((logs) => [nuevoLog, ...logs]);
+  }
+
+  // Modales de confirmación para Admin (Editar / Eliminar con Aceptar y Cancelar)
+  const [confirmModal, setConfirmModal] = useState(null); // { titulo, texto, onAceptar }
 
   useEffect(() => {
     if (darkMode) {
@@ -509,7 +613,131 @@ export default function App() {
     }
   }
 
-  /* ----- Pantallas internas ----- */
+  function manejarLogin(e) {
+    e.preventDefault();
+    if (!loginEmail || !loginPassword) {
+      mostrarToast("Ingresa correo y contraseña");
+      return;
+    }
+    if (!aceptaTycLogin) {
+      mostrarToast("Debes aceptar los términos y condiciones");
+      return;
+    }
+
+    if (loginEmail.toLowerCase() === "admin@triviaworld.com" || loginPassword === "admin123") {
+      setRol("admin");
+      setAlias("Administrador");
+      ir("inicio");
+      mostrarToast("Sesión iniciada como Administrador");
+    } else {
+      setRol("user");
+      setAlias(loginEmail.split("@")[0]);
+      ir("inicio");
+      mostrarToast("Sesión iniciada correctamente");
+    }
+  }
+
+  function manejarRegistro(e) {
+    e.preventDefault();
+    if (!regUsuario || !regEmail || !regPassword) {
+      mostrarToast("Completa todos los campos de registro");
+      return;
+    }
+    if (!aceptaTycReg) {
+      mostrarToast("Debes aceptar los términos y condiciones");
+      return;
+    }
+    setRol("user");
+    setAlias(regUsuario);
+    setPuntos(200); // Bono bienvenida
+    mostrarToast("¡Cuenta creada con éxito! +200 pts de bienvenida");
+    ir("inicio");
+  }
+
+  /* ----- Pantallas de acceso ----- */
+
+  function Acceso() {
+    const esRegistro = pantalla === "registro";
+    const esRecuperar = pantalla === "recuperar";
+    let titulo = "Inicia sesión";
+    if (esRegistro) titulo = "Crea tu cuenta";
+    if (esRecuperar) titulo = "Recupera tu contraseña";
+
+    return (
+      <div className="pantalla acceso justify-center items-center">
+        <div className="w-full max-w-md tarjeta flex flex-col gap-4 p-6 shadow-xl">
+          <div className="logo justify-center mb-2">
+            <IconGlobe className="w-10 h-10" />
+            <span>Trivia<b>World</b></span>
+          </div>
+          <h1 className="text-center">{titulo}</h1>
+
+          {esRegistro ? (
+            <form onSubmit={manejarRegistro} className="flex flex-col gap-3">
+              <div>
+                <label className="etiqueta">Nombre de usuario</label>
+                <input className="campo mt-1" placeholder="Ej. Josue_ec" value={regUsuario} onChange={(e) => setRegUsuario(e.target.value)} required />
+              </div>
+              <div>
+                <label className="etiqueta">Correo electrónico</label>
+                <input className="campo mt-1" placeholder="correo@ejemplo.com" type="email" value={regEmail} onChange={(e) => setRegEmail(e.target.value)} required />
+              </div>
+              <div>
+                <label className="etiqueta">Contraseña</label>
+                <input className="campo mt-1" placeholder="••••••••" type="password" value={regPassword} onChange={(e) => setRegPassword(e.target.value)} required />
+              </div>
+              <label className="check mt-1">
+                <input type="checkbox" checked={aceptaTycReg} onChange={(e) => setAceptaTycReg(e.target.checked)} required />
+                Acepto los Términos y Condiciones y Políticas de Privacidad
+              </label>
+              <button type="submit" className="btn grande mt-2">Registrarse</button>
+            </form>
+          ) : esRecuperar ? (
+            <div className="flex flex-col gap-3">
+              <div>
+                <label className="etiqueta">Correo electrónico</label>
+                <input className="campo mt-1" placeholder="correo@ejemplo.com" type="email" />
+              </div>
+              <button className="btn grande mt-2" onClick={() => { mostrarToast("Enlace de recuperación enviado"); ir("login"); }}>Enviar enlace</button>
+            </div>
+          ) : (
+            <form onSubmit={manejarLogin} className="flex flex-col gap-3">
+              <div>
+                <label className="etiqueta">Correo electrónico</label>
+                <input className="campo mt-1" placeholder="usuario@triviaworld.com o admin@triviaworld.com" type="email" value={loginEmail} onChange={(e) => setLoginEmail(e.target.value)} required />
+              </div>
+              <div>
+                <label className="etiqueta">Contraseña</label>
+                <input className="campo mt-1" placeholder="••••••••" type="password" value={loginPassword} onChange={(e) => setLoginPassword(e.target.value)} required />
+              </div>
+              <label className="check mt-1">
+                <input type="checkbox" checked={aceptaTycLogin} onChange={(e) => setAceptaTycLogin(e.target.checked)} required />
+                Acepto los Términos y Condiciones y Políticas de Privacidad
+              </label>
+              <button type="submit" className="btn grande mt-2">Iniciar sesión</button>
+              
+              <div className="flex gap-2 mt-2">
+                <button type="button" className="btn btn-claro flex-1 text-xs" onClick={() => { setLoginEmail("josue@triviaworld.com"); setLoginPassword("123456"); }}>
+                  Demo Usuario
+                </button>
+                <button type="button" className="btn btn-claro flex-1 text-xs" onClick={() => { setLoginEmail("admin@triviaworld.com"); setLoginPassword("admin123"); }}>
+                  Demo Admin
+                </button>
+              </div>
+            </form>
+          )}
+
+          <div className="enlaces mt-2">
+            {pantalla !== "login" && <button className="enlace" onClick={() => ir("login")}>Ya tengo cuenta</button>}
+            {pantalla !== "registro" && <button className="enlace" onClick={() => ir("registro")}>Crear cuenta nueva</button>}
+            {pantalla === "login" && <button className="enlace" onClick={() => ir("recuperar")}>¿Olvidaste tu contraseña?</button>}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  /* ----- Pantallas internas de Usuario ----- */
 
   function Inicio() {
     let proximo = PREMIOS[PREMIOS.length - 1];
@@ -844,10 +1072,238 @@ export default function App() {
     );
   }
 
+  /* ----- Pantalla de Panel de Administrador ----- */
+
+  function AdminDashboard() {
+    return (
+      <div className="pantalla">
+        <div className="sticky top-0 z-20 bg-[var(--fondo)] pt-1 pb-3 flex flex-col gap-3 border-b">
+          <div className="cabecera">
+            <div>
+              <h1 className="text-2xl font-extrabold">Panel de Administración</h1>
+              <p className="suave">Gestión general del sistema (Premios, Sorteos, Usuarios, Reportes y Auditoría)</p>
+            </div>
+            <button className="btn btn-claro text-xs shrink-0" onClick={() => { setRol("user"); ir("login"); }}>
+              Cerrar sesión admin
+            </button>
+          </div>
+
+          {/* Pestañas de Admin */}
+          <div className="flex gap-2 overflow-x-auto py-1 shrink-0">
+            <button className={`btn text-xs shrink-0 ${adminTab === 'usuarios' ? '' : 'btn-claro'}`} onClick={() => setAdminTab('usuarios')}>
+              <IconUsers className="w-4 h-4 inline mr-1" /> Usuarios y Wallets
+            </button>
+            <button className={`btn text-xs shrink-0 ${adminTab === 'premios' ? '' : 'btn-claro'}`} onClick={() => setAdminTab('premios')}>
+              <IconGift className="w-4 h-4 inline mr-1" /> Catálogo Premios
+            </button>
+            <button className={`btn text-xs shrink-0 ${adminTab === 'sorteos' ? '' : 'btn-claro'}`} onClick={() => setAdminTab('sorteos')}>
+              <IconTicket className="w-4 h-4 inline mr-1" /> Sorteos
+            </button>
+            <button className={`btn text-xs shrink-0 ${adminTab === 'reportes' ? '' : 'btn-claro'}`} onClick={() => setAdminTab('reportes')}>
+              <IconChart className="w-4 h-4 inline mr-1" /> Reportes
+            </button>
+            <button className={`btn text-xs shrink-0 ${adminTab === 'auditoria' ? '' : 'btn-claro'}`} onClick={() => setAdminTab('auditoria')}>
+              <IconShield className="w-4 h-4 inline mr-1" /> Auditoría
+            </button>
+          </div>
+        </div>
+
+        {/* Contenido según pestaña */}
+        {adminTab === 'usuarios' && (
+          <div className="tarjeta flex flex-col gap-3">
+            <div className="flex justify-between items-center">
+              <h3 className="font-bold text-lg">Gestión de Usuarios y Wallets</h3>
+              <button className="btn text-xs py-1.5 px-3 flex items-center gap-1" onClick={() => mostrarToast("Función de añadir usuario simulada")}>
+                <IconPlus className="w-4 h-4" /> Nuevo usuario
+              </button>
+            </div>
+            <div className="flex flex-col gap-2">
+              {listaUsuarios.map((u) => (
+                <div key={u.id} className="fila flex justify-between items-center bg-gray-50 dark:bg-[#2b2b2b] p-3 rounded-xl border">
+                  <div>
+                    <strong>{u.nombre}</strong> ({u.email})
+                    <p className="suave text-xs">Rol: {u.rol} · Saldo: <strong>{u.puntos} pts</strong></p>
+                  </div>
+                  <div className="flex gap-2">
+                    <button className="btn-icono !w-9 !h-9" title="Editar" onClick={() => setEditandoUsuario({ ...u })}>
+                      <IconEdit className="w-4 h-4" />
+                    </button>
+                    <button className="btn-icono !w-9 !h-9 text-red-600 border-red-300" title="Eliminar" onClick={() => setConfirmModal({
+                      titulo: "Eliminar Usuario",
+                      texto: "¿Está seguro de eliminar al usuario " + u.nombre + "?",
+                      onAceptar: () => {
+                        setListaUsuarios(listaUsuarios.filter(x => x.id !== u.id));
+                        mostrarToast("Usuario eliminado correctamente");
+                      }
+                    })}>
+                      <IconTrash className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {adminTab === 'premios' && (
+          <div className="tarjeta flex flex-col gap-3">
+            <div className="flex justify-between items-center">
+              <h3 className="font-bold text-lg">Catálogo de Premios (Visible a Usuarios)</h3>
+              <button className="btn text-xs py-1.5 px-3 flex items-center gap-1" onClick={() => setConfirmModal({
+                titulo: "Añadir Premio",
+                texto: "¿Desea añadir un nuevo premio al catálogo?",
+                onAceptar: () => {
+                  setListaPremiosAdmin([...listaPremiosAdmin, { id: Date.now(), nombre: "Nuevo Premio Exclusivo", puntos: 800, detalle: "Premio añadido por administrador." }]);
+                  mostrarToast("Premio añadido con éxito");
+                }
+              })}>
+                <IconPlus className="w-4 h-4" /> Añadir premio
+              </button>
+            </div>
+            <div className="flex flex-col gap-2">
+              {listaPremiosAdmin.map((p) => (
+                <div key={p.id} className="fila flex justify-between items-center bg-gray-50 dark:bg-[#2b2b2b] p-3 rounded-xl border">
+                  <div>
+                    <strong>{p.nombre}</strong> ({p.puntos} pts)
+                    <p className="suave text-xs">{p.detalle}</p>
+                  </div>
+                  <div className="flex gap-2">
+                    <button className="btn-icono !w-9 !h-9" title="Editar" onClick={() => setEditandoPremio({ ...p })}>
+                      <IconEdit className="w-4 h-4" />
+                    </button>
+                    <button className="btn-icono !w-9 !h-9 text-red-600 border-red-300" title="Eliminar" onClick={() => setConfirmModal({
+                      titulo: "Eliminar Premio",
+                      texto: "¿Está seguro de eliminar el premio " + p.nombre + "?",
+                      onAceptar: () => {
+                        setListaPremiosAdmin(listaPremiosAdmin.filter(x => x.id !== p.id));
+                        mostrarToast("Premio eliminado correctamente");
+                      }
+                    })}>
+                      <IconTrash className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {adminTab === 'sorteos' && (
+          <div className="tarjeta flex flex-col gap-3">
+            <div className="flex justify-between items-center">
+              <h3 className="font-bold text-lg">Gestión de Sorteos</h3>
+              <button className="btn text-xs py-1.5 px-3 flex items-center gap-1" onClick={() => setConfirmModal({
+                titulo: "Añadir Sorteo",
+                texto: "¿Desea crear un nuevo sorteo?",
+                onAceptar: () => {
+                  setListaSorteosAdmin([...listaSorteosAdmin, { id: Date.now(), premio: "Sorteo Especial Navideño", costo: 100, fecha: "31 Dic 2026 · 23:00", reglas: "Gran sorteo final." }]);
+                  mostrarToast("Sorteo creado con éxito");
+                }
+              })}>
+                <IconPlus className="w-4 h-4" /> Nuevo sorteo
+              </button>
+            </div>
+            <div className="flex flex-col gap-2">
+              {listaSorteosAdmin.map((s) => (
+                <div key={s.id} className="fila flex justify-between items-center bg-gray-50 dark:bg-[#2b2b2b] p-3 rounded-xl border">
+                  <div>
+                    <strong>{s.premio}</strong> (Costo: {s.costo} pts)
+                    <p className="suave text-xs">Fecha: {s.fecha} · {s.reglas}</p>
+                  </div>
+                  <div className="flex gap-2">
+                    <button className="btn-icono !w-9 !h-9" title="Editar" onClick={() => setEditandoSorteo({ ...s })}>
+                      <IconEdit className="w-4 h-4" />
+                    </button>
+                    <button className="btn-icono !w-9 !h-9 text-red-600 border-red-300" title="Eliminar" onClick={() => setConfirmModal({
+                      titulo: "Eliminar Sorteo",
+                      texto: "¿Está seguro de eliminar el sorteo " + s.premio + "?",
+                      onAceptar: () => {
+                        setListaSorteosAdmin(listaSorteosAdmin.filter(x => x.id !== s.id));
+                        mostrarToast("Sorteo eliminado correctamente");
+                      }
+                    })}>
+                      <IconTrash className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {adminTab === 'reportes' && (
+          <div className="tarjeta flex flex-col gap-4">
+            <div className="flex justify-between items-center">
+              <h3 className="font-bold text-lg">Reportes del Sistema</h3>
+              <select className="campo text-xs py-1 px-2 w-auto" value={reporteFiltro} onChange={(e) => setReporteFiltro(e.target.value)}>
+                <option value="7d">Últimos 7 días</option>
+                <option value="30d">Últimos 30 días</option>
+                <option value="historico">Histórico total acumulado</option>
+              </select>
+            </div>
+            <p className="suave text-xs">Mostrando métricas para: {reporteFiltro === '7d' ? 'Últimos 7 días' : reporteFiltro === '30d' ? 'Últimos 30 días' : 'Histórico total acumulado'}</p>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="bg-gray-100 dark:bg-[#2b2b2b] p-4 rounded-xl border text-center">
+                <p className="suave text-xs">Usuarios Registrados</p>
+                <p className="text-2xl font-extrabold">{listaUsuarios.length}</p>
+              </div>
+              <div className="bg-gray-100 dark:bg-[#2b2b2b] p-4 rounded-xl border text-center">
+                <p className="suave text-xs">Puntos en Circulación</p>
+                <p className="text-2xl font-extrabold">{listaUsuarios.reduce((acc, u) => acc + u.puntos, 0)} pts</p>
+              </div>
+              <div className="bg-gray-100 dark:bg-[#2b2b2b] p-4 rounded-xl border text-center">
+                <p className="suave text-xs">Premios Canjeados</p>
+                <p className="text-2xl font-extrabold">{misPremios.length + 12}</p>
+              </div>
+              <div className="bg-gray-100 dark:bg-[#2b2b2b] p-4 rounded-xl border text-center">
+                <p className="suave text-xs">Sorteos Activos</p>
+                <p className="text-2xl font-extrabold">{listaSorteosAdmin.length}</p>
+              </div>
+              <div className="bg-gray-100 dark:bg-[#2b2b2b] p-4 rounded-xl border text-center">
+                <p className="suave text-xs">Puntos Comprados (USD)</p>
+                <p className="text-2xl font-extrabold">$14.95</p>
+              </div>
+              <div className="bg-gray-100 dark:bg-[#2b2b2b] p-4 rounded-xl border text-center">
+                <p className="suave text-xs">Boletos Sorteos Vendidos</p>
+                <p className="text-2xl font-extrabold">24</p>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {adminTab === 'auditoria' && (
+          <div className="tarjeta flex flex-col gap-3">
+            <div className="flex justify-between items-center">
+              <h3 className="font-bold text-lg">Registro de Auditoría y Eventos</h3>
+              <span className="codigo text-xs">Trazabilidad completa</span>
+            </div>
+            <div className="flex flex-col gap-2">
+              {auditoriaLogs.map((log) => (
+                <div key={log.id} className="fila flex justify-between items-start bg-gray-50 dark:bg-[#2b2b2b] p-3 rounded-xl border">
+                  <div>
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className="codigo text-xs bg-[var(--primario)] text-white px-2 py-0.5 rounded">{log.entidad}</span>
+                      <strong>{log.accion}</strong>
+                      <span className="suave text-xs">({log.id})</span>
+                    </div>
+                    <p className="text-sm font-medium">{log.detalle}</p>
+                    <p className="suave text-xs mt-1">Responsable: {log.admin} · {log.fechaHora}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  }
+
   /* ----- Selección de pantalla ----- */
 
   let contenido = null;
-  if (pantalla === "inicio") contenido = Inicio();
+  if (pantalla === "login" || pantalla === "registro" || pantalla === "recuperar") contenido = Acceso();
+  else if (rol === "admin") contenido = AdminDashboard();
+  else if (pantalla === "inicio") contenido = Inicio();
   else if (pantalla === "categoria") contenido = DetalleCategoria();
   else if (pantalla === "juego") contenido = <Juego key={categoria.id} categoria={categoria} onFin={terminarJuego} onSalir={() => ir("categoria")} />;
   else if (pantalla === "resultado") contenido = Resultado();
@@ -860,7 +1316,7 @@ export default function App() {
   else if (pantalla === "perfil") contenido = Perfil();
   else if (pantalla === "notificaciones") contenido = Notificaciones();
 
-  const sinBarra = pantalla === "juego";
+  const sinBarra = pantalla === "login" || pantalla === "registro" || pantalla === "recuperar" || pantalla === "juego" || rol === "admin";
 
   const pestañas = [
     { id: "inicio", icono: <IconHome className="w-5 h-5" />, texto: "Inicio" },
@@ -886,6 +1342,24 @@ export default function App() {
       {!sinBarra && <nav className="barra-inferior">{botonesBarra}</nav>}
       {toast !== "" && <div className="toast">{toast}</div>}
       <Modal modal={modal} onCerrar={() => setModal(null)} />
+
+      {/* Modal de confirmación para Admin (Aceptar / Cancelar) */}
+      {confirmModal && (
+        <div className="modal-fondo">
+          <div className="modal">
+            <h3>{confirmModal.titulo}</h3>
+            <p className="suave">{confirmModal.texto}</p>
+            <div className="modal-botones">
+              <button className="btn btn-claro" onClick={() => setConfirmModal(null)}>Cancelar</button>
+              <button className="btn bg-[#C0091E] text-white" onClick={() => {
+                const fn = confirmModal.onAceptar;
+                setConfirmModal(null);
+                if (fn) fn();
+              }}>Aceptar</button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Modal de Premios Canjeados */}
       {premiosModalAbierto && (
@@ -1003,10 +1477,156 @@ export default function App() {
                 <button className="btn" onClick={() => { setSettingsAbierto(false); mostrarToast("Cambios guardados correctamente"); }}>
                   Guardar cambios
                 </button>
-                <button className="btn btn-claro text-[var(--primario)] border-[var(--primario)]" onClick={() => { setSettingsAbierto(false); ir("login"); }}>
+                <button className="btn btn-claro text-[var(--primario)] border-[var(--primario)]" onClick={() => { setSettingsAbierto(false); setRol("user"); ir("login"); }}>
                   Cerrar sesión
                 </button>
               </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Tarjeta emergente para editar premio */}
+      {editandoPremio && (
+        <div className="modal-fondo" onClick={() => setEditandoPremio(null)}>
+          <div className="modal max-w-md" onClick={(e) => e.stopPropagation()}>
+            <div className="flex justify-between items-center border-b pb-3">
+              <h3 className="m-0 text-xl font-bold">Editar Premio</h3>
+              <button className="btn-icono" onClick={() => setEditandoPremio(null)}>
+                <IconClose className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="flex flex-col gap-3">
+              <div>
+                <label className="etiqueta">Nombre del premio</label>
+                <input className="campo mt-1" value={editandoPremio.nombre} onChange={(e) => setEditandoPremio({ ...editandoPremio, nombre: e.target.value })} />
+              </div>
+              <div>
+                <label className="etiqueta">Costo de puntaje (pts)</label>
+                <input className="campo mt-1" type="number" value={editandoPremio.puntos} onChange={(e) => setEditandoPremio({ ...editandoPremio, puntos: Number(e.target.value) })} />
+              </div>
+              <div>
+                <label className="etiqueta">Validez / Detalles</label>
+                <input className="campo mt-1" value={editandoPremio.detalle} onChange={(e) => setEditandoPremio({ ...editandoPremio, detalle: e.target.value })} />
+              </div>
+            </div>
+            <div className="modal-botones mt-2">
+              <button className="btn btn-claro" onClick={() => setEditandoPremio(null)}>Cancelar</button>
+              <button className="btn" onClick={() => {
+                const itemModificado = editandoPremio;
+                setEditandoPremio(null);
+                setConfirmModal({
+                  titulo: "Confirmar edición",
+                  texto: "¿Está seguro de guardar los cambios en el premio " + itemModificado.nombre + "?",
+                  onAceptar: () => {
+                    const original = listaPremiosAdmin.find(x => x.id === itemModificado.id);
+                    setListaPremiosAdmin(listaPremiosAdmin.map(x => x.id === itemModificado.id ? itemModificado : x));
+                    registrarAuditoria("Catálogo", "Edición de premio", `Premio '${itemModificado.nombre}' actualizado (Costo: ${original?.puntos} -> ${itemModificado.puntos} pts)`);
+                    mostrarToast("Premio actualizado correctamente");
+                  }
+                });
+              }}>Guardar cambios</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Tarjeta emergente para editar sorteo */}
+      {editandoSorteo && (
+        <div className="modal-fondo" onClick={() => setEditandoSorteo(null)}>
+          <div className="modal max-w-md" onClick={(e) => e.stopPropagation()}>
+            <div className="flex justify-between items-center border-b pb-3">
+              <h3 className="m-0 text-xl font-bold">Editar Sorteo</h3>
+              <button className="btn-icono" onClick={() => setEditandoSorteo(null)}>
+                <IconClose className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="flex flex-col gap-3">
+              <div>
+                <label className="etiqueta">Premio del sorteo</label>
+                <input className="campo mt-1" value={editandoSorteo.premio} onChange={(e) => setEditandoSorteo({ ...editandoSorteo, premio: e.target.value })} />
+              </div>
+              <div>
+                <label className="etiqueta">Costo por boleto (pts)</label>
+                <input className="campo mt-1" type="number" value={editandoSorteo.costo} onChange={(e) => setEditandoSorteo({ ...editandoSorteo, costo: Number(e.target.value) })} />
+              </div>
+              <div>
+                <label className="etiqueta">Fecha y hora</label>
+                <input className="campo mt-1" value={editandoSorteo.fecha} onChange={(e) => setEditandoSorteo({ ...editandoSorteo, fecha: e.target.value })} />
+              </div>
+              <div>
+                <label className="etiqueta">Reglas / Validez</label>
+                <input className="campo mt-1" value={editandoSorteo.reglas} onChange={(e) => setEditandoSorteo({ ...editandoSorteo, reglas: e.target.value })} />
+              </div>
+            </div>
+            <div className="modal-botones mt-2">
+              <button className="btn btn-claro" onClick={() => setEditandoSorteo(null)}>Cancelar</button>
+              <button className="btn" onClick={() => {
+                const itemModificado = editandoSorteo;
+                setEditandoSorteo(null);
+                setConfirmModal({
+                  titulo: "Confirmar edición",
+                  texto: "¿Está seguro de guardar los cambios para el sorteo " + itemModificado.premio + "?",
+                  onAceptar: () => {
+                    const original = listaSorteosAdmin.find(x => x.id === itemModificado.id);
+                    setListaSorteosAdmin(listaSorteosAdmin.map(x => x.id === itemModificado.id ? itemModificado : x));
+                    registrarAuditoria("Sorteos", "Edición de sorteo", `Sorteo '${itemModificado.premio}' actualizado (Costo: ${original?.costo} -> ${itemModificado.costo} pts)`);
+                    mostrarToast("Sorteo actualizado correctamente");
+                  }
+                });
+              }}>Guardar cambios</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Tarjeta emergente para editar usuario */}
+      {editandoUsuario && (
+        <div className="modal-fondo" onClick={() => setEditandoUsuario(null)}>
+          <div className="modal max-w-md" onClick={(e) => e.stopPropagation()}>
+            <div className="flex justify-between items-center border-b pb-3">
+              <h3 className="m-0 text-xl font-bold">Editar Usuario</h3>
+              <button className="btn-icono" onClick={() => setEditandoUsuario(null)}>
+                <IconClose className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="flex flex-col gap-3">
+              <div>
+                <label className="etiqueta">Nombre de usuario</label>
+                <input className="campo mt-1" value={editandoUsuario.nombre} onChange={(e) => setEditandoUsuario({ ...editandoUsuario, nombre: e.target.value })} />
+              </div>
+              <div>
+                <label className="etiqueta">Correo electrónico</label>
+                <input className="campo mt-1" type="email" value={editandoUsuario.email} onChange={(e) => setEditandoUsuario({ ...editandoUsuario, email: e.target.value })} />
+              </div>
+              <div>
+                <label className="etiqueta">Puntos / Saldo (pts)</label>
+                <input className="campo mt-1" type="number" value={editandoUsuario.puntos} onChange={(e) => setEditandoUsuario({ ...editandoUsuario, puntos: Number(e.target.value) })} />
+              </div>
+              <div>
+                <label className="etiqueta">Rol</label>
+                <select className="campo mt-1" value={editandoUsuario.rol} onChange={(e) => setEditandoUsuario({ ...editandoUsuario, rol: e.target.value })}>
+                  <option value="Usuario">Usuario</option>
+                  <option value="Administrador">Administrador</option>
+                </select>
+              </div>
+            </div>
+            <div className="modal-botones mt-2">
+              <button className="btn btn-claro" onClick={() => setEditandoUsuario(null)}>Cancelar</button>
+              <button className="btn" onClick={() => {
+                const itemModificado = editandoUsuario;
+                setEditandoUsuario(null);
+                setConfirmModal({
+                  titulo: "Confirmar edición",
+                  texto: "¿Está seguro de guardar los cambios para el usuario " + itemModificado.nombre + "?",
+                  onAceptar: () => {
+                    const original = listaUsuarios.find(x => x.id === itemModificado.id);
+                    setListaUsuarios(listaUsuarios.map(x => x.id === itemModificado.id ? itemModificado : x));
+                    registrarAuditoria("Usuario", "Edición de usuario", `Usuario '${itemModificado.nombre}' actualizado (Saldo: ${original?.puntos} -> ${itemModificado.puntos} pts, Rol: ${itemModificado.rol})`);
+                    mostrarToast("Usuario actualizado correctamente");
+                  }
+                });
+              }}>Guardar cambios</button>
             </div>
           </div>
         </div>
