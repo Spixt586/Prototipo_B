@@ -1083,27 +1083,8 @@ export default function App() {
               <h1 className="text-2xl font-extrabold">Panel de Administración</h1>
               <p className="suave">Gestión general del sistema (Premios, Sorteos, Usuarios, Reportes y Auditoría)</p>
             </div>
-            <button className="btn btn-claro text-xs shrink-0" onClick={() => { setRol("user"); ir("login"); }}>
-              Cerrar sesión admin
-            </button>
-          </div>
-
-          {/* Pestañas de Admin */}
-          <div className="flex gap-2 overflow-x-auto py-1 shrink-0">
-            <button className={`btn text-xs shrink-0 ${adminTab === 'usuarios' ? '' : 'btn-claro'}`} onClick={() => setAdminTab('usuarios')}>
-              <IconUsers className="w-4 h-4 inline mr-1" /> Usuarios y Wallets
-            </button>
-            <button className={`btn text-xs shrink-0 ${adminTab === 'premios' ? '' : 'btn-claro'}`} onClick={() => setAdminTab('premios')}>
-              <IconGift className="w-4 h-4 inline mr-1" /> Catálogo Premios
-            </button>
-            <button className={`btn text-xs shrink-0 ${adminTab === 'sorteos' ? '' : 'btn-claro'}`} onClick={() => setAdminTab('sorteos')}>
-              <IconTicket className="w-4 h-4 inline mr-1" /> Sorteos
-            </button>
-            <button className={`btn text-xs shrink-0 ${adminTab === 'reportes' ? '' : 'btn-claro'}`} onClick={() => setAdminTab('reportes')}>
-              <IconChart className="w-4 h-4 inline mr-1" /> Reportes
-            </button>
-            <button className={`btn text-xs shrink-0 ${adminTab === 'auditoria' ? '' : 'btn-claro'}`} onClick={() => setAdminTab('auditoria')}>
-              <IconShield className="w-4 h-4 inline mr-1" /> Auditoría
+            <button className="btn btn-claro text-xs shrink-0 flex items-center gap-1.5" onClick={() => { setRol("user"); ir("login"); }}>
+              <IconClose className="w-4 h-4" /> Salir
             </button>
           </div>
         </div>
@@ -1316,7 +1297,7 @@ export default function App() {
   else if (pantalla === "perfil") contenido = Perfil();
   else if (pantalla === "notificaciones") contenido = Notificaciones();
 
-  const sinBarra = pantalla === "login" || pantalla === "registro" || pantalla === "recuperar" || pantalla === "juego" || rol === "admin";
+  const sinBarra = pantalla === "login" || pantalla === "registro" || pantalla === "recuperar" || pantalla === "juego";
 
   const pestañas = [
     { id: "inicio", icono: <IconHome className="w-5 h-5" />, texto: "Inicio" },
@@ -1336,10 +1317,32 @@ export default function App() {
     );
   });
 
+  const adminPestañas = [
+    { id: "usuarios", icono: <IconUsers className="w-5 h-5" />, texto: "Usuarios" },
+    { id: "premios", icono: <IconGift className="w-5 h-5" />, texto: "Premios" },
+    { id: "sorteos", icono: <IconTicket className="w-5 h-5" />, texto: "Sorteos" },
+    { id: "reportes", icono: <IconChart className="w-5 h-5" />, texto: "Reportes" },
+    { id: "auditoria", icono: <IconShield className="w-5 h-5" />, texto: "Auditoría" },
+  ];
+
+  const botonesAdminBarra = adminPestañas.map((p) => {
+    const activa = adminTab === p.id;
+    return (
+      <button key={p.id} className={activa ? "tab activa" : "tab"} onClick={() => setAdminTab(p.id)}>
+        {p.icono}
+        <span>{p.texto}</span>
+      </button>
+    );
+  });
+
   return (
     <div className="telefono">
       <div className="contenido">{contenido}</div>
-      {!sinBarra && <nav className="barra-inferior">{botonesBarra}</nav>}
+      {rol === "admin" ? (
+        <nav className="barra-inferior">{botonesAdminBarra}</nav>
+      ) : (
+        !sinBarra && <nav className="barra-inferior">{botonesBarra}</nav>
+      )}
       {toast !== "" && <div className="toast">{toast}</div>}
       <Modal modal={modal} onCerrar={() => setModal(null)} />
 
