@@ -740,9 +740,9 @@ export default function App() {
   /* ----- Pantallas internas de Usuario ----- */
 
   function Inicio() {
-    let proximo = PREMIOS[PREMIOS.length - 1];
-    for (let i = 0; i < PREMIOS.length; i++) {
-      if (PREMIOS[i].puntos > puntos) { proximo = PREMIOS[i]; break; }
+    let proximo = listaPremiosAdmin[listaPremiosAdmin.length - 1] || PREMIOS[PREMIOS.length - 1];
+    for (let i = 0; i < listaPremiosAdmin.length; i++) {
+      if (listaPremiosAdmin[i].puntos > puntos) { proximo = listaPremiosAdmin[i]; break; }
     }
 
     const tarjetas = CATEGORIAS.map((c) => (
@@ -831,7 +831,7 @@ export default function App() {
       </div>
     ));
 
-    const metas = PREMIOS.map((p) => (
+    const metas = listaPremiosAdmin.map((p) => (
       <div key={p.id} className="meta">
         <p>{p.nombre} ({p.puntos} pts)</p>
         <Barra porcentaje={porcentaje(p.puntos)} />
@@ -929,7 +929,7 @@ export default function App() {
   }
 
   function Sorteos() {
-    const lista = SORTEOS.map((s) => (
+    const lista = listaSorteosAdmin.map((s) => (
       <TarjetaSorteo key={s.id} sorteo={s} misBoletos={boletos[s.id] || 0} onParticipar={participar} />
     ));
     return (
@@ -945,7 +945,7 @@ export default function App() {
   }
 
   function Premios() {
-    const lista = PREMIOS.map((p) => (
+    const lista = listaPremiosAdmin.map((p) => (
       <div key={p.id} className="tarjeta premio">
         <div className="premio-icono">
           <IconGift className="w-10 h-10" />
@@ -982,7 +982,7 @@ export default function App() {
       </div>
     ));
 
-    const mios = SORTEOS.map((s, i) => {
+    const mios = listaSorteosAdmin.map((s, i) => {
       const n = boletos[s.id] || 0;
       if (n > 0) {
         return (
